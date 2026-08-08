@@ -1,0 +1,1 @@
+ALTER TABLE tenants ADD COLUMN IF NOT EXISTS trial_reminder_sent integer[] DEFAULT '{}';

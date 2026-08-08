@@ -1,0 +1,454 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Dark theme (default) ─────────────────────────────────────────── */
+:root {
+  --color-dark-50:  #e8e8e8;
+  --color-dark-100: #d0d0d0;
+  --color-dark-200: #b0b0b0;
+  --color-dark-300: #909090;
+  --color-dark-400: #6e6e6e;
+  --color-dark-500: #555555;
+  --color-dark-600: #3e3e3e;
+  --color-dark-700: #303030;
+  --color-dark-800: #252525;
+  --color-dark-900: #1c1c1c;
+  --color-dark-950: #111111;
+
+  /* Semantic surface tokens */
+  --surface-page:    var(--color-dark-950);
+  --surface-card:    var(--color-dark-900);
+  --surface-input:   var(--color-dark-800);
+  --surface-border:  var(--color-dark-700);
+  --text-primary:    var(--color-dark-100);
+  --text-secondary:  var(--color-dark-400);
+  --text-muted:      var(--color-dark-500);
+}
+
+/* ── Medium theme (dim charcoal) ─────────────────────────────────── */
+html.medium {
+  --color-dark-50:  #f2f2f2;
+  --color-dark-100: #e4e4e4;
+  --color-dark-200: #cccccc;
+  --color-dark-300: #b0b0b0;
+  --color-dark-400: #909090;
+  --color-dark-500: #707070;
+  --color-dark-600: #565656;
+  --color-dark-700: #4a4a4a;
+  --color-dark-800: #3e3e3e;
+  --color-dark-900: #383838;
+  --color-dark-950: #2a2a2a;
+}
+
+/* ── Light theme ──────────────────────────────────────────────────── */
+/* Palette: Charcoal Noir #2B2B2B · Ironclad Grey #565656
+            Urban Fog #848484 · Moonlit Silver #B3B3B3 · Cloud Veil #E0E0E0 */
+html.light {
+  --color-dark-50:  #141414;
+  --color-dark-100: #1e1e1e;   /* primary text — crisp near-black */
+  --color-dark-200: #303030;
+  --color-dark-300: #484848;   /* body text */
+  --color-dark-400: #686868;
+  --color-dark-500: #888888;   /* muted / placeholder */
+  --color-dark-600: #a0a0a0;
+  --color-dark-700: #c4c4c4;   /* borders */
+  --color-dark-800: #d4d4d4;   /* inputs / secondary bg */
+  --color-dark-900: #cccccc;   /* card surface */
+  --color-dark-950: #f2f2f2;   /* page background — modern near-white */
+}
+
+/* ── Super Admin portal glow utilities ────────────────────────────── */
+.sa-sidebar {
+  background: #161616;
+}
+.sa-nav-active {
+  background: linear-gradient(90deg, rgba(59,130,246,0.18) 0%, rgba(59,130,246,0.06) 100%);
+  border-left: 2px solid #3b82f6;
+  box-shadow: inset 0 0 20px rgba(59,130,246,0.05);
+}
+.sa-nav-active-icon {
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.sa-btn-glow-blue {
+  box-shadow: 0 0 12px rgba(59,130,246,0.35), 0 2px 8px rgba(59,130,246,0.2);
+}
+.sa-btn-glow-blue:hover {
+  box-shadow: 0 0 20px rgba(59,130,246,0.5), 0 4px 12px rgba(59,130,246,0.3);
+}
+.sa-btn-glow-emerald {
+  box-shadow: 0 0 12px rgba(52,211,153,0.35), 0 2px 8px rgba(52,211,153,0.2);
+}
+.sa-btn-glow-emerald:hover {
+  box-shadow: 0 0 20px rgba(52,211,153,0.5), 0 4px 12px rgba(52,211,153,0.3);
+}
+.sa-btn-glow-amber {
+  box-shadow: 0 0 12px rgba(251,191,36,0.35), 0 2px 8px rgba(251,191,36,0.2);
+}
+.sa-btn-glow-red {
+  box-shadow: 0 0 12px rgba(248,113,113,0.35), 0 2px 8px rgba(248,113,113,0.2);
+}
+.sa-icon-glow-blue   { box-shadow: 0 0 10px rgba(59,130,246,0.4); }
+.sa-icon-glow-emerald{ box-shadow: 0 0 10px rgba(52,211,153,0.4); }
+.sa-icon-glow-purple { box-shadow: 0 0 10px rgba(167,139,250,0.4); }
+.sa-icon-glow-amber  { box-shadow: 0 0 10px rgba(251,191,36,0.4); }
+.sa-icon-glow-rose   { box-shadow: 0 0 10px rgba(251,113,133,0.4); }
+.sa-icon-glow-sky    { box-shadow: 0 0 10px rgba(56,189,248,0.4); }
+.sa-icon-glow-teal   { box-shadow: 0 0 10px rgba(45,212,191,0.4); }
+.sa-card {
+  background: #161616;
+  border-color: #2a2a2a;
+}
+.sa-card-hover:hover {
+  background: #1e1e1e;
+  border-color: #3e3e3e;
+}
+.sa-page-bg { background: #0c0c0c; }
+.sa-header-bg {
+  background: #161616;
+  border-color: #2a2a2a;
+}
+.sa-status-dot-active  { box-shadow: 0 0 6px #10b981; }
+.sa-status-dot-trial   { box-shadow: 0 0 6px #f59e0b; }
+.sa-status-dot-inactive { box-shadow: 0 0 6px #6b7280; }
+.sa-sparkline { opacity: 0.7; }
+
+/* ── Dark theme: jet black sidebar and header ─────────────────────── */
+html:not(.medium):not(.light) aside,
+html:not(.medium):not(.light) header {
+  background-color: #000000 !important;
+  border-color: #1a1a1a !important;
+}
+/* Driver activity + dispatcher chat panels */
+html:not(.medium):not(.light) [class*="bg-[#0d1117]"] {
+  background-color: #000000 !important;
+}
+
+/* ── Base styles ──────────────────────────────────────────────────── */
+@layer base {
+  html {
+    font-family: Inter, system-ui, Segoe UI, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background-color: var(--color-dark-950);
+    color: var(--color-dark-100);
+  }
+  /* Force native select dropdowns to use dark OS chrome in dark mode */
+  select {
+    color-scheme: dark;
+  }
+  html.light select {
+    color-scheme: light;
+  }
+}
+
+/* ── Profile dropdown animation ───────────────────────────────────── */
+@keyframes dropdownIn {
+  from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(100%); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes stickyNoteIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+.sticky-note-enter {
+  animation: stickyNoteIn 0.22s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+/* ── Smooth theme transition ──────────────────────────────────────── */
+/* Only active for the brief moment the user switches themes */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    fill 0.25s ease,
+    stroke 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+
+/* ── Light mode: text-white override ─────────────────────────────── */
+/*
+   In dark mode, text-white is white (#fff) on dark backgrounds — correct.
+   In light mode, text-white on light backgrounds is invisible.
+   We remap to the primary text color, carving out exceptions for solid-bg
+   buttons/badges where white text must remain.
+*/
+html.light .text-white {
+  color: var(--color-dark-100);
+}
+
+/* Same-element exceptions: button/badge has BOTH a colored bg AND text-white */
+html.light [class*="bg-brand-"].text-white,
+html.light [class*="bg-emerald-"].text-white,
+html.light [class*="bg-red-"].text-white,
+html.light [class*="bg-amber-"].text-white,
+html.light [class*="bg-orange-"].text-white,
+html.light [class*="bg-blue-"].text-white,
+html.light [class*="bg-sky-"].text-white,
+html.light [class*="bg-green-"].text-white,
+html.light [class*="bg-teal-"].text-white,
+html.light [class*="bg-cyan-"].text-white,
+html.light [class*="bg-violet-"].text-white,
+html.light [class*="bg-purple-"].text-white,
+html.light [class*="bg-rose-"].text-white,
+html.light [class*="bg-pink-"].text-white,
+html.light [class*="bg-indigo-"].text-white,
+/* Child exceptions for solid color containers */
+html.light [class*="bg-brand-5"] .text-white,
+html.light [class*="bg-brand-6"] .text-white,
+html.light [class*="bg-emerald-5"] .text-white,
+html.light [class*="bg-emerald-6"] .text-white,
+html.light [class*="bg-red-5"] .text-white,
+html.light [class*="bg-red-6"] .text-white,
+html.light [class*="bg-blue-5"] .text-white,
+html.light [class*="bg-blue-6"] .text-white,
+html.light [class*="bg-amber-5"] .text-white,
+html.light [class*="bg-orange-5"] .text-white,
+html.light [class*="bg-green-5"] .text-white,
+html.light [class*="bg-sky-5"] .text-white {
+  color: #ffffff;
+}
+
+/* ── Light mode: misc overrides ──────────────────────────────────── */
+
+/* Ensure body bg tracks the token */
+html.light body {
+  background-color: var(--color-dark-950);
+}
+
+/* Medium mode: body bg */
+html.medium body {
+  background-color: var(--color-dark-950);
+}
+
+/* Card elevation — give bg-dark-900 surfaces a subtle lift */
+html.light .bg-dark-900 {
+  box-shadow: 0 1px 2px rgba(0,0,0,0.02), 0 1px 4px rgba(0,0,0,0.01);
+}
+
+/* Top bar in medium mode */
+html.medium header.bg-dark-950,
+html.medium header.bg-dark-900 {
+  background-color: var(--color-dark-900) !important;
+}
+
+/* ── Light mode: dark sidebar & header (#282828) ──────────────────── */
+html.light aside {
+  background-color: #282828 !important;
+  border-right-color: #383838 !important;
+}
+html.light aside > div:first-child {
+  border-bottom-color: #383838 !important;
+}
+/* Restore white text inside the dark sidebar */
+html.light aside .text-white {
+  color: #ffffff;
+}
+/* Scrollbar thumb inside sidebar */
+html.light aside .scrollbar-dark::-webkit-scrollbar-thumb {
+  background: #3a3a3a;
+}
+
+html.light header {
+  background-color: #282828 !important;
+  border-bottom-color: #383838 !important;
+  box-shadow: none !important;
+}
+/* Restore white text inside the dark header */
+html.light header .text-white {
+  color: #ffffff;
+}
+
+/* ── Medium mode: dark sidebar & header (dark theme page bg) ────────── */
+html.medium aside {
+  background-color: #0c0c0c !important;
+  border-right-color: #1a1a1a !important;
+}
+html.medium aside > div:first-child {
+  border-bottom-color: #1a1a1a !important;
+}
+html.medium header {
+  background-color: #0c0c0c !important;
+  border-bottom-color: #1a1a1a !important;
+}
+
+/* ── Medium mode: lighter dashboard panels ───────────────────────── */
+/* KPI stat cards, driver activity, dispatcher chat */
+html.medium [class*="bg-[#0d1117]"] {
+  background-color: #0c0c0c !important;
+}
+/* GPS page — left panel and map area */
+html.medium [class*="bg-[#0a0a0a]"],
+html.medium [class*="bg-[#050505]"] {
+  background-color: #0c0c0c !important;
+}
+/* GPS map panel class */
+html.medium .gps-map-panel {
+  background-color: #0c0c0c !important;
+}
+
+/* ── Light mode: light gray dashboard panels ─────────────────────── */
+/* KPI stat cards, driver activity, dispatcher chat */
+html.light [class*="bg-[#0d1117]"] {
+  background-color: #c0c0c0 !important;
+  border-color: #000000 !important;
+}
+/* Force all text inside these panels to black */
+html.light [class*="bg-[#0d1117]"] *,
+html.light [class*="bg-[#0d1117]"] .text-white,
+html.light [class*="bg-[#0d1117]"] [class*="text-white"],
+html.light [class*="bg-[#0d1117]"] .text-gray-400,
+html.light [class*="bg-[#0d1117]"] .text-gray-500,
+html.light [class*="bg-[#0d1117]"] .text-gray-600,
+html.light [class*="bg-[#0d1117]"] [class*="text-dark"],
+html.light [class*="bg-[#0d1117]"] [class*="text-blue"],
+html.light [class*="bg-[#0d1117]"] [class*="text-emerald"],
+html.light [class*="bg-[#0d1117]"] [class*="text-amber"],
+html.light [class*="bg-[#0d1117]"] [class*="text-red"],
+html.light [class*="bg-[#0d1117]"] [class*="text-green"],
+html.light [class*="bg-[#0d1117]"] [class*="text-yellow"],
+html.light [class*="bg-[#0d1117]"] [class*="text-orange"],
+html.light [class*="bg-[#0d1117]"] [class*="text-purple"],
+html.light [class*="bg-[#0d1117]"] [class*="text-pink"] {
+  color: #000000 !important;
+}
+/* GPS map panel — match KPI box color in light mode */
+html.light .gps-map-panel {
+  background-color: #c0c0c0 !important;
+}
+/* Driver activity and dispatch chat panels */
+html.light [class*="bg-[#0a0a0a]"] {
+  background-color: #c0c0c0 !important;
+  border-color: #000000 !important;
+}
+html.light [class*="bg-[#0a0a0a]"] * {
+  color: #000000 !important;
+}
+
+/* Shadows look better in light mode */
+html.light .shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.02), 0 8px 10px -6px rgba(0,0,0,0.01);
+}
+html.light .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.02), 0 4px 6px -4px rgba(0,0,0,0.01);
+}
+
+/* GPS mini-map SVG background */
+html.light .map-bg {
+  fill: #F1F5F9;
+}
+
+/* ── Light mode: Recharts overrides ──────────────────────────────── */
+
+/* Tooltip popup */
+html.light .recharts-tooltip-wrapper > div {
+  background-color: var(--color-dark-900) !important;
+  border: 1px solid var(--color-dark-700) !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.025) !important;
+}
+html.light .recharts-tooltip-label {
+  color: var(--color-dark-100) !important;
+}
+html.light .recharts-tooltip-item {
+  color: var(--color-dark-300) !important;
+}
+
+/* Cartesian grid lines */
+html.light .recharts-cartesian-grid line {
+  stroke: var(--color-dark-700) !important;
+}
+
+/* Axis tick text */
+html.light .recharts-cartesian-axis-tick text,
+html.light .recharts-cartesian-axis-tick-value {
+  fill: var(--color-dark-400) !important;
+}
+
+/* Pie chart labels */
+html.light .recharts-pie-label-text {
+  fill: var(--color-dark-300) !important;
+}
+
+/* Legend text */
+html.light .recharts-legend-item-text {
+  color: var(--color-dark-300) !important;
+}
+
+/* ── Light mode: border opacity fixes ────────────────────────────── */
+/* Tailwind border-dark-700/50 = rgba(#E5E7EB, 0.5) in light mode
+   This is a bit faint — boost border visibility slightly */
+html.light [class*="border-dark-700"] {
+  --tw-border-opacity: 0.8;
+}
+html.light [class*="border-dark-600"] {
+  --tw-border-opacity: 0.7;
+}
+
+/* ── Medium mode: text-white override ───────────────────────────── */
+/* Medium backgrounds are still dark so white text stays readable;
+   only override for nav/utility text that would be invisible */
+html.medium .text-white {
+  color: #ffffff;
+}
+
+/* ── Global shadow reduction (~75% lighter for flatter, cleaner UI) ── */
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0,0,0,0.015) !important;
+}
+.shadow {
+  box-shadow: 0 1px 3px 0 rgba(0,0,0,0.02), 0 1px 2px -1px rgba(0,0,0,0.01) !important;
+}
+.shadow-md {
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.025), 0 2px 4px -2px rgba(0,0,0,0.01) !important;
+}
+.shadow-lg {
+  box-shadow: 0 10px 15px -3px rgba(0,0,0,0.03), 0 4px 6px -4px rgba(0,0,0,0.01) !important;
+}
+.shadow-xl {
+  box-shadow: 0 20px 25px -5px rgba(0,0,0,0.03), 0 8px 10px -6px rgba(0,0,0,0.01) !important;
+}
+.shadow-2xl {
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.04) !important;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: #3b82f6 var(--color-dark-950);
+  }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: var(--color-dark-950); }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: #60a5fa;
+  }
+
+  .scrollbar-dark {
+    scrollbar-width: thin;
+    scrollbar-color: #2a2a2a transparent;
+  }
+  .scrollbar-dark::-webkit-scrollbar { width: 4px; }
+  .scrollbar-dark::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-dark::-webkit-scrollbar-thumb {
+    background: #2a2a2a;
+    border-radius: 3px;
+  }
+  .scrollbar-dark::-webkit-scrollbar-thumb:hover {
+    background: #3e3e3e;
+  }
+}
